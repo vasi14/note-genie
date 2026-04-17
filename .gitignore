@@ -205,3 +205,29 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Custom Ignores (NoteGenie)
+# ----------------------------------
+# Sensitive data and API keys
+.env
+.env.*
+!.env.example
+!.env.template
+config.json
+config.js
+secrets.json
+keys.json
+credentials.json
+*.pem
+*.key
+*.cert
+*.crt
+# Logs
+*.log
+# OS generated files
+.DS_Store
+Thumbs.db
+# Chrome Extension builds
+*.crx
+*.zip
+node_modules/

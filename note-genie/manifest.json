@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "NoteGenie",
+  "version": "1.0",
+  "description": "Collect text from web, add your notes, summarize, and translate to French.",
+  "icons": {
+    "16": "assets/icon_16.png",
+    "48": "assets/icon_48.png",
+    "128": "assets/icon_128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NoteGenie",
+    "default_icon": {
+      "16": "assets/icon_16.png",
+      "48": "assets/icon_48.png",
+      "128": "assets/icon_128.png"
+    }
+  }
+}

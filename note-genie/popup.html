@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>NoteGenie</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-layout" id="appLayout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h3 class="sidebar-title">NoteGenie</h3>
+        <div class="sidebar-actions">
+          <button id="addFolderBtn" class="icon-btn" title="Add Folder"></button>
+          <button id="collapseBtn" class="icon-btn" title="Collapse Sidebar"></button>
+        </div>
+      </div>
+      <div id="folderList" class="folder-list">
+        <!-- Folders/Pages Rendered Here -->
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Header -->
+      <header class="workspace-header">
+        <div class="title-area">
+          <button id="expandBtn" class="icon-btn hidden" title="Expand Sidebar"></button>
+          <div class="header-titles">
+            <h2 id="activePageTitle">Select a Page</h2>
+            <div id="lastUpdated" class="timestamp"></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme"></button>
+          <button id="settingsToggle" class="icon-btn" title="Settings"></button>
+        </div>
+      </header>
+
+      <div id="apiKeySection" class="settings-panel hidden">
+        <div class="input-group">
+          <input type="password" id="apiKey" placeholder="Gemini API Key">
+          <button id="saveApiKey" class="btn btn-primary">Save Key</button>
+        </div>
+      </div>
+
+      <!-- Split Layout -->
+      <section class="split-workspace" id="splitWorkspace">
+
+        <!-- Notes Pane -->
+        <div id="notesPane" class="pane top-pane">
+          <textarea id="pageContent" class="pro-textarea" placeholder="Start typing your notes here..."
+            disabled></textarea>
+        </div>
+
+        <!-- Hidden Resizer -->
+        <div id="vResizer" class="v-resizer"></div>
+
+        <!-- AI Pane -->
+        <div id="aiPane" class="pane bottom-pane">
+          <div class="pane-header">
+            <div class="pane-tabs">
+              <button id="tabSummary" class="pane-tab active">Summary</button>
+              <button id="tabTranslation" class="pane-tab" disabled>Translation</button>
+            </div>
+            <div class="pane-title-group">
+              <button id="minimizeAiBtn" class="icon-btn" title="Minimize AI / Maximize Notes"></button>
+            </div>
+          </div>
+          <div class="pane-body">
+            <div id="summaryContent" class="pro-content formatted-text">Summary will appear here...</div>
+            <div id="translationContent" class="pro-content formatted-text hidden">Translation will appear here...</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Footer Actions -->
+      <footer class="workspace-footer">
+        <div class="ai-controls">
+          <button id="summarizeBtn" class="btn btn-secondary">Generate Summary</button>
+          <button id="translateBtn" class="btn btn-secondary hidden">Translate to French</button>
+        </div>
+        <div id="loading" class="loading-indicator hidden">
+          <div class="spinner"></div> Working...
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <!-- Create Folder / Page Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h4 id="modalTitle">Create</h4>
+      <input type="text" id="modalInput" placeholder="Name...">
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-secondary">Cancel</button>
+        <button id="modalConfirm" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Draft Focus Modal -->
+  <div id="draftSection" class="modal-overlay hidden">
+    <div class="modal" style="width: 500px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h4 style="margin: 0;">Captured from Web</h4>
+        <button id="clearDraftBtn" class="btn btn-secondary" style="font-size: 12px; padding: 4px 8px;">Discard</button>
+      </div>
+      <textarea id="draftText" class="pro-textarea"
+        style="height: 150px; background: var(--bg-side); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; padding: 12px; font-size: 14px;"
+        readonly></textarea>
+
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">Save
+          destination:</label>
+        <div style="display: flex; gap: 8px;">
+          <select id="folderSelect">
+            <option value="">Select Folder</option>
+          </select>
+          <select id="pageSelect">
+            <option value="">Select Page</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="commitDraftBtn" class="btn btn-primary" style="width: 100%;">Save to NoteGenie</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
