@@ -2,6 +2,8 @@
 
 NoteGenie is a premium, glassmorphism-inspired Chrome extension designed for intelligent, hierarchical note-taking. It seamlessly integrates with the Gemini LLM to provide powerful text processing capabilities, all within a beautiful, highly customizable interface.
 
+[Youtube Video: NoteGenie Chrome Extension](https://youtu.be/dExerPg16Us)
+
 ## 🚀 Key Features
 
 - **Context Menu Integration:** Simply highlight any text on a webpage, right-click, and select "Add to NoteGenie" to instantly capture information.
